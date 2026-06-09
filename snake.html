@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        #gameContainer {
+            position: relative;
+        }
+        canvas {
+            border: 1px solid #333;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        #gameInfo {
+            position: absolute;
+            top: 0;
+            left: 420px;
+            width: 200px;
+            padding: 20px;
+            background-color: #fff;
+            border: 1px solid #333;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        #startButton {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #startButton:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <div id="gameInfo">
+            <h2>贪吃蛇游戏说明</h2>
+            <p>使用方向键控制蛇的移动</p>
+            <p>吃到食物增加分数</p>
+            <p>撞到墙壁或自身游戏结束</p>
+            <button id="startButton">开始游戏</button>
+        </div>
+    </div>
+    <script src="snake.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "dino-runner-game",
+  "version": "1.0.0",
+  "description": "A Google-style dinosaur runner game",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "dev": "python3 -m http.server 8000"
+  },
+  "keywords": ["game", "dino", "runner"],
+  "author": "",
+  "license": "MIT"
+}

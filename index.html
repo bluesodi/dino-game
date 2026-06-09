@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🦕 Dino Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f7f7f7;
+      font-family: 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .game-container {
+      position: relative;
+      width: 800px;
+      height: 200px;
+      background-color: #f7f7f7;
+      border: 2px solid #535353;
+      overflow: hidden;
+    }
+
+    .dino {
+      position: absolute;
+      bottom: 0;
+      left: 50px;
+      width: 50px;
+      height: 50px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='4' y='20' width='40' height='24' rx='4' fill='%23535353'/%3E%3Crect x='8' y='12' width='16' height='16' rx='4' fill='%23535353'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%23fff'/%3E%3Crect x='28' y='24' width='8' height='12' rx='2' fill='%23535353'/%3E%3Crect x='36' y='28' width='8' height='8' rx='2' fill='%23535353'/%3E%3Crect x='0' y='36' width='8' height='8' rx='2' fill='%23535353'/%3E%3Crect x='8' y='36' width='8' height='8' rx='2' fill='%23535353'/%3E%3C/svg%3E") no-repeat center/contain;
+    }
+
+    .dino.jump {
+      animation: jump 0.5s ease-out;
+    }
+
+    @keyframes jump {
+      0% {
+        bottom: 0;
+      }
+      50% {
+        bottom: 100px;
+      }
+      100% {
+        bottom: 0;
+      }
+    }
+
+    .cactus {
+      position: absolute;
+      bottom: 0;
+      width: 30px;
+      height: 40px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12 0L8 8H0v24h8v-8h8v8h8V8h-8z' fill='%23535353'/%3E%3C/svg%3E") no-repeat center/contain;
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 1600px;
+      height: 10px;
+      background: repeating-linear-gradient(90deg, #535353 0px, #535353 20px, #f7f7f7 20px, #f7f7f7 40px);
+    }
+
+    .cloud {
+      position: absolute;
+      width: 60px;
+      height: 20px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cellipse cx='20' cy='16' rx='15' ry='8' fill='%23c5c5c5'/%3E%3Cellipse cx='35' cy='14' rx='18' ry='10' fill='%23c5c5c5'/%3E%3Cellipse cx='50' cy='16' rx='12' ry='7' fill='%23c5c5c5'/%3E%3C/svg%3E") no-repeat center/contain;
+    }
+
+    .score {
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #535353;
+    }
+
+    .high-score {
+      position: absolute;
+      top: 10px;
+      left: 20px;
+      font-size: 16px;
+      color: #535353;
+    }
+
+    .game-over {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      display: none;
+    }
+
+    .game-over.show {
+      display: block;
+    }
+
+    .game-over h1 {
+      font-size: 36px;
+      color: #535353;
+      margin-bottom: 10px;
+    }
+
+    .game-over p {
+      font-size: 18px;
+      color: #535353;
+      margin-bottom: 20px;
+    }
+
+    .restart-btn {
+      padding: 10px 30px;
+      font-size: 16px;
+      background-color: #535353;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .restart-btn:hover {
+      background-color: #333;
+    }
+
+    .start-screen {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .start-screen h1 {
+      font-size: 48px;
+      color: #535353;
+      margin-bottom: 20px;
+    }
+
+    .start-screen p {
+      font-size: 18px;
+      color: #535353;
+      margin-bottom: 30px;
+    }
+
+    .start-btn {
+      padding: 12px 40px;
+      font-size: 20px;
+      background-color: #535353;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    .start-btn:hover {
+      background-color: #333;
+    }
+
+    .instructions {
+      margin-top: 20px;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .game-container {
+        width: 100%;
+        max-width: 800px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1 style="margin-bottom: 20px; color: #535353;">🦕 Dino Runner</h1>
+  
+  <div class="game-container" id="gameContainer">
+    <div class="high-score" id="highScore">最高分: 0</div>
+    <div class="score" id="score">0</div>
+    
+    <div class="cloud" id="cloud1" style="top: 30px; left: 200px;"></div>
+    <div class="cloud" id="cloud2" style="top: 50px; left: 500px;"></div>
+    
+    <div class="start-screen" id="startScreen">
+      <h1>🦕</h1>
+      <p>按 空格键 或 点击按钮 开始游戏</p>
+      <button class="start-btn" onclick="startGame()">开始游戏</button>
+    </div>
+    
+    <div class="game-over" id="gameOver">
+      <h1>游戏结束</h1>
+      <p>得分: <span id="finalScore">0</span></p>
+      <button class="restart-btn" onclick="restartGame()">重新开始</button>
+    </div>
+    
+    <div class="dino" id="dino"></div>
+    <div class="ground"></div>
+  </div>
+  
+  <div class="instructions">
+    <p>⬆️ 空格键 / 上箭头 / 点击屏幕 - 跳跃</p>
+    <p>🎮 躲避仙人掌，跑得越远分数越高！</p>
+  </div>
+
+  <script>
+    const gameContainer = document.getElementById('gameContainer');
+    const dino = document.getElementById('dino');
+    const scoreElement = document.getElementById('score');
+    const highScoreElement = document.getElementById('highScore');
+    const finalScoreElement = document.getElementById('finalScore');
+    const gameOver = document.getElementById('gameOver');
+    const startScreen = document.getElementById('startScreen');
+    const cloud1 = document.getElementById('cloud1');
+    const cloud2 = document.getElementById('cloud2');
+
+    let score = 0;
+    let highScore = parseInt(localStorage.getItem('dinoHighScore')) || 0;
+    let gameSpeed = 5;
+    let isPlaying = false;
+    let isJumping = false;
+    let cacti = [];
+    let animationId;
+    let scoreInterval;
+    let cactusInterval;
+
+    highScoreElement.textContent = `最高分: ${highScore}`;
+
+    function jump() {
+      if (!isJumping && isPlaying) {
+        isJumping = true;
+        dino.classList.add('jump');
+        setTimeout(() => {
+          dino.classList.remove('jump');
+          isJumping = false;
+        }, 500);
+      }
+    }
+
+    function createCactus() {
+      if (!isPlaying) return;
+      
+      const cactus = document.createElement('div');
+      cactus.className = 'cactus';
+      cactus.style.right = '-30px';
+      gameContainer.appendChild(cactus);
+      cacti.push(cactus);
+    }
+
+    function update() {
+      if (!isPlaying) return;
+
+      cacti.forEach((cactus, index) => {
+        const currentRight = parseInt(cactus.style.right);
+        cactus.style.right = `${currentRight + gameSpeed}px`;
+
+        const dinoLeft = 50;
+        const dinoBottom = parseInt(window.getComputedStyle(dino).bottom);
+        const cactusLeft = 800 - currentRight;
+
+        if (cactusLeft > dinoLeft && cactusLeft < dinoLeft + 50 &&
+            dinoBottom < 40) {
+          gameOverFunc();
+          return;
+        }
+
+        if (currentRight > 830) {
+          cactus.remove();
+          cacti.splice(index, 1);
+        }
+      });
+
+      let cloud1Left = parseInt(cloud1.style.left) || 200;
+      let cloud2Left = parseInt(cloud2.style.left) || 500;
+      cloud1Left -= gameSpeed * 0.3;
+      cloud2Left -= gameSpeed * 0.3;
+      
+      if (cloud1Left < -60) cloud1Left = 860;
+      if (cloud2Left < -60) cloud2Left = 860;
+      
+      cloud1.style.left = `${cloud1Left}px`;
+      cloud2.style.left = `${cloud2Left}px`;
+
+      animationId = requestAnimationFrame(update);
+    }
+
+    function gameOverFunc() {
+      isPlaying = false;
+      cancelAnimationFrame(animationId);
+      clearInterval(scoreInterval);
+      clearInterval(cactusInterval);
+      
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('dinoHighScore', highScore.toString());
+        highScoreElement.textContent = `最高分: ${highScore}`;
+      }
+      
+      finalScoreElement.textContent = score;
+      gameOver.classList.add('show');
+    }
+
+    function startGame() {
+      isPlaying = true;
+      score = 0;
+      scoreElement.textContent = score;
+      startScreen.style.display = 'none';
+      gameOver.classList.remove('show');
+      
+      cacti.forEach(cactus => cactus.remove());
+      cacti = [];
+
+      animationId = requestAnimationFrame(update);
+      
+      scoreInterval = setInterval(() => {
+        if (isPlaying) {
+          score++;
+          scoreElement.textContent = score;
+          
+          if (score % 100 === 0 && gameSpeed < 15) {
+            gameSpeed += 0.5;
+          }
+        }
+      }, 100);
+
+      cactusInterval = setInterval(createCactus, 1500);
+    }
+
+    function restartGame() {
+      startGame();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowUp') {
+        e.preventDefault();
+        if (!isPlaying && !gameOver.classList.contains('show')) {
+          startGame();
+        } else {
+          jump();
+        }
+      }
+    });
+
+    document.addEventListener('click', () => {
+      if (!isPlaying && !gameOver.classList.contains('show')) {
+        startGame();
+      } else if (isPlaying) {
+        jump();
+      }
+    });
+  </script>
+</body>
+</html>
